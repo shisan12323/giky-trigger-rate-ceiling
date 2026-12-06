@@ -11,6 +11,13 @@ const definition = resourceCatalog.getTask("giky-rate-ceiling");
 const { parsePayload, run } = definition.fns;
 assert.equal(gikyRateCeiling.id, definition.id);
 assert.equal(definition.retry.maxAttempts, 3);
+process.env.TRIGGER_PROJECT_REF = "proj_synthetic_giky_fixture";
+const { default: config } = await import("./trigger.config.ts");
+assert.equal(config.project, "proj_synthetic_giky_fixture");
+assert.deepEqual(config.dirs, ["./src/trigger"]);
+assert.equal(config.runtime, "node-24");
+assert.equal(config.ttl, "10m");
+
 
 const query = {
   model: "synthetic-video", operation: "image-to-video", resolution: "720p",
@@ -52,5 +59,5 @@ test("native Trigger.dev registration, parsing, and rate behavior", async (t) =>
   reply = new Response(null, { status: 403 });
   await assert.rejects(run(payload), AbortTaskRunError);
   assert.equal(calls, 6);
-  console.log("Trigger.dev SDK 4.9.3 registered and exercised seven synthetic quote checks.");
+  console.log("Trigger.dev SDK 4.9.3 loaded the standalone project and exercised seven synthetic quote checks.");
 });
