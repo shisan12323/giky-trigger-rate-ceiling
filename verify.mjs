@@ -5,6 +5,7 @@ import { resourceCatalog } from "@trigger.dev/core/v3";
 import { StandardResourceCatalog } from "@trigger.dev/core/v3/workers";
 
 assert.equal(resourceCatalog.setGlobalResourceCatalog(new StandardResourceCatalog()), true);
+resourceCatalog.setCurrentFileContext("src/trigger/rate-ceiling.js", "fixture");
 const { gikyRateCeiling } = await import("./src/trigger/rate-ceiling.js");
 const definition = resourceCatalog.getTask("giky-rate-ceiling");
 const { parsePayload, run } = definition.fns;
