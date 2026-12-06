@@ -1,0 +1,19 @@
+{
+  "name": "giky-trigger-rate-ceiling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test verify.mjs"
+  },
+  "dependencies": {
+    "@trigger.dev/sdk": "4.9.3",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@trigger.dev/core": "4.9.3"
+  }
+}
